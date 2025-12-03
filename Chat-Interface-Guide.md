@@ -1,70 +1,152 @@
-# Groq REST API - Wiki
+# Chat Interface Guide
 
-Selamat datang di dokumentasi lengkap **Groq REST API**! 🚀
+Panduan menggunakan web chat interface (`chat.html`).
 
-## 📚 Daftar Halaman
+## Quick Start
 
-- **[API Documentation](API-Documentation)** - Dokumentasi endpoint dan parameter
-- **[Chat Interface Guide](Chat-Interface-Guide)** - Panduan lengkap cara menggunakan antarmuka chat (chat.html)
-- **[FAQ](FAQ)** - Pertanyaan yang sering ditanyakan
-- **[Installation Guide](Installation-Guide)** - Panduan instalasi lengkap step-by-step
-- **[Live Server Setup](Live-Server-Setup)** - Tutorial Live Server untuk chat.html (PENTING!)
-- **[Model Selection](Model-Selection)** - Panduan memilih dan mengganti model AI
-- **[Troubleshooting](Troubleshooting)** - Solusi masalah umum
+1. Pastikan server sudah jalan di `http://localhost:3000`
+2. Buka file `chat.html` dengan:
+   - Double-click file `chat.html`, atau
+   - Pakai VS Code Live Server, atau
+   - Drag & drop ke browser
 
-## 🎯 Quick Start
+3. Mulai chat dengan AI!
 
-```bash
-# 1. Clone repository
-git clone https://github.com/hildan-anugrah/groq-rest-api.git
-cd groq-rest-api
+## Fitur
 
-# 2. Install dependencies
-npm install
+### 1. Real-time Chat
+- Ketik pesan di input box
+- Tekan **Enter** atau klik tombol **Kirim**
+- AI akan langsung merespons
 
-# 3. Setup environment
-GROQ_API_KEY=your_api_key_here
-
-# 4. Run server
-npm run dev
+### 2. Typing Indicator
+Saat AI sedang berpikir, akan muncul indicator:
+```
+Groq Mengetik...
 ```
 
-## 🖥️ Pakai Web Chat Interface
+### 3. Error Handling
+Kalau ada error (server mati, CORS, dll), akan muncul pesan error yang jelas.
 
-1. **Install Live Server** di VS Code (lihat [Live Server Setup](Live-Server-Setup))
-2. Buka `chat.html` di VS Code
-3. Klik kanan → **"Open with Live Server"**
-4. Mulai chatting! 🎉
+### 4. Responsive Design
+- Mobile-friendly
+- Dark theme modern
+- Smooth animations
 
-## 🔗 Links Penting
+## Customization
 
-- **Repository:** https://github.com/hildan-anugrah/groq-rest-api
-- **Groq Console:** https://console.groq.com
-- **Get API Key:** https://console.groq.com/keys
-- **Groq Docs:** https://console.groq.com/docs
+Edit file `chat.html` untuk customize:
 
-## 💡 Fitur Utama
+### 1. Ganti Port Server
 
-- ⚡ **Latensi Ultra Low** - Response time < 400ms
-- 🆓 **Gratis** - 1 juta token/hari
-- 🎨 **Web Chat UI** - Interface siap pakai
-- 🔌 **REST API** - Mudah diintegrasikan
-- 🤖 **Multiple Models** - Llama 3.1, Gemma2, Mixtral
+Kalau server jalan di port lain (misal 5000), edit line 140:
 
-## ⚠️ Catatan Penting
+```javascript
+// Sebelum
+const res = await fetch('http://localhost:3000/generate-text', {
 
-> **WAJIB pakai Live Server** untuk buka `chat.html`!  
-> Kalau buka langsung (double-click) akan muncul CORS error.  
-> Tutorial lengkap: [Live Server Setup](Live-Server-Setup)
+// Sesudah
+const res = await fetch('http://localhost:5000/generate-text', {
+```
 
-## 🤝 Kontribusi
+### 2. Ganti Warna
 
-Project ini open source! Silakan berkontribusi dengan:
-- Report bugs via Issues
-- Submit Pull Requests
-- Improve dokumentasi
-- Share pengalaman kamu
+Edit di section `<style>` (line 8-95):
+
+```css
+/* Ganti warna utama */
+background: #00ff88;  /* Hijau neon */
+color: #000;
+
+/* Ganti ke warna lain */
+background: #ff0088;  /* Pink */
+color: #fff;
+```
+
+### 3. Ganti Welcome Message
+
+Edit line 102:
+
+```html
+<!-- Sebelum -->
+<div class="bot message">Welcome to groq</div>
+
+<!-- Sesudah -->
+<div class="bot message">Halo! Ada yang bisa saya bantu? 🤖</div>
+```
+
+### 4. Ganti Placeholder Input
+
+Edit line 106:
+
+```html
+<input type="text" id="prompt" placeholder="Tanya apa aja..." />
+```
+
+## Troubleshooting
+
+### Chat tidak kirim pesan
+
+**Penyebab:** Server belum jalan atau port salah
+
+**Solusi:**
+```bash
+# Pastikan server jalan
+npm run dev
+
+# Cek di browser console (F12) untuk lihat error message
+```
+
+### CORS Error
+
+**Penyebab:** `chat.html` dibuka dari domain yang tidak di-whitelist
+
+**Solusi:** Edit `server.js` line 8, tambah domain kamu:
+
+```javascript
+app.use(cors({ 
+  origin: [
+    'http://127.0.0.1:5500',  // Live Server
+    'http://127.0.0.1',        // Local file
+    'http://localhost:5500',   // Tambah kalau perlu
+  ] 
+}));
+```
+
+### Response kosong
+
+**Penyebab:** API key tidak valid atau quota habis
+
+**Solusi:**
+- Cek file `.env` pastikan API key benar
+- Login ke [Groq Console](https://console.groq.com) untuk cek quota
+
+## Advanced: Deploy ke Production
+
+### 1. Hosting Static (chat.html)
+
+Upload `chat.html` ke:
+- **Vercel** (gratis)
+- **Netlify** (gratis)
+- **GitHub Pages** (gratis)
+
+⚠️ **Jangan lupa** update URL API ke production URL:
+
+```javascript
+// Development
+fetch('http://localhost:3000/generate-text', {
+
+// Production
+fetch('https://your-api-domain.com/generate-text', {
+```
+
+### 2. Hosting API (server.js)
+
+Deploy `server.js` ke:
+- **Railway** (gratis tier tersedia)
+- **Render** (gratis tier tersedia)
+- **Heroku** (paid)
 
 ---
 
-**Dibuat dengan ❤️ oleh [Hildan Anugrah](https://github.com/hildan-anugrah)**
+[← Kembali ke Home](Home)
