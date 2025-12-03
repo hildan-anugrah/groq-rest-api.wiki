@@ -6,7 +6,7 @@ Panduan instalasi lengkap untuk Groq REST API.
 
 - **Node.js** versi 14 atau lebih baru ([Download](https://nodejs.org/))
 - **npm** (biasanya sudah include dengan Node.js)
-- Text editor (VS Code, Sublime, dll)
+- **VS Code** (recommended) dengan Live Server extension
 - Browser modern (Chrome, Firefox, Edge)
 
 ## Step 1: Clone Repository
@@ -35,29 +35,47 @@ Dependencies yang akan di-install:
 2. Login atau buat akun baru (GRATIS!)
 3. Pergi ke [API Keys](https://console.groq.com/keys)
 4. Klik **"Create API Key"**
-5. Copy API key yang muncul
+5. Copy API key yang muncul (format: `gsk_...`)
 
 ## Step 4: Setup Environment Variable
 
-### Windows (PowerShell):
-```powershell
-echo GROQ_API_KEY=gsk_your_api_key_here > .env
-```
-
-### macOS/Linux:
-```bash
-echo "GROQ_API_KEY=gsk_your_api_key_here" > .env
-```
-
-### Manual:
-Buat file bernama `.env` di root directory dengan isi:
+Buat file `.env` di root directory dengan isi:
 ```
 GROQ_API_KEY=gsk_your_api_key_here
 ```
 
-⚠️ **PENTING:** Jangan upload file `.env` ke GitHub!
+### Cara Manual:
+1. Buka VS Code
+2. Klik File → New File
+3. Save as `.env` (jangan lupa titik di depan!)
+4. Paste API key kamu
 
-## Step 5: Jalankan Server
+### Cara Command Line:
+
+**Windows (PowerShell):**
+```powershell
+echo GROQ_API_KEY=gsk_your_api_key_here > .env
+```
+
+**macOS/Linux:**
+```bash
+echo "GROQ_API_KEY=gsk_your_api_key_here" > .env
+```
+
+⚠️ **PENTING:** Jangan upload file `.env` ke GitHub! (sudah ada di `.gitignore`)
+
+## Step 5: Install Live Server (VS Code)
+
+**WAJIB untuk pakai `chat.html`!**
+
+1. Buka VS Code
+2. Extensions (`Ctrl+Shift+X`)
+3. Search "Live Server" by Ritwick Dey
+4. Klik Install
+
+**Tutorial lengkap:** [Live Server Setup](Live-Server-Setup)
+
+## Step 6: Jalankan Server
 
 ### Development Mode (dengan auto-reload):
 ```bash
@@ -71,34 +89,94 @@ npm start
 
 Server akan berjalan di: **http://localhost:3000**
 
-## Step 6: Test API
+Output yang benar:
+```
+Server Groq jalan mantap di http://localhost:3000
+```
 
-### Cara 1 - Pakai Web Chat UI:
-1. Buka file `chat.html` dengan browser
-2. Ketik pesan dan tekan Enter
-3. Lihat response dari AI!
+## Step 7: Test Instalasi
 
-### Cara 2 - Pakai cURL:
+### Test 1 - Backend API
+
+Buka browser atau pakai cURL:
+```bash
+curl http://localhost:3000
+```
+
+Harusnya return:
+```html
+<h1>GROQ API SUDAH NYALA BRO!</h1>
+<p>POST ke /generate-text → { "prompt": "apa aja" }</p>
+```
+
+### Test 2 - Chat Interface
+
+1. Buka `chat.html` di VS Code
+2. Klik kanan → **"Open with Live Server"**
+3. Browser buka di `http://127.0.0.1:5500/chat.html`
+4. Ketik pesan: "Hello, Groq!"
+5. Harusnya AI langsung merespons 🎉
+
+### Test 3 - API Endpoint
+
 ```bash
 curl -X POST http://localhost:3000/generate-text \
   -H "Content-Type: application/json" \
-  -d '{"prompt": "Hello, Groq!"}'
+  -d '{"prompt": "Halo, apa kabar?"}'
 ```
 
-### Cara 3 - Pakai Browser:
-Buka http://localhost:3000 di browser, kamu akan lihat pesan konfirmasi.
+Response:
+```json
+{
+  "result": "Halo! Saya AI assistant yang baik-baik saja..."
+}
+```
 
 ## Verifikasi Instalasi
 
-✅ Server jalan tanpa error  
+✅ Server backend jalan tanpa error  
 ✅ Request ke `/generate-text` mendapat response  
+✅ Live Server installed dan tombol "Go Live" terlihat  
 ✅ `chat.html` bisa dipakai untuk chat  
+✅ Tidak ada CORS error
+
+## Troubleshooting Instalasi
+
+### Error: Cannot find module 'dotenv'
+
+**Solusi:**
+```bash
+npm install
+```
+
+### Error: GROQ_API_KEY is not defined
+
+**Cek:**
+1. File `.env` ada di root directory?
+2. Format benar: `GROQ_API_KEY=gsk_xxx` (tanpa spasi, tanpa quotes)
+3. Restart server setelah buat `.env`
+
+### Port 3000 already in use
+
+**Solusi:** Ganti port di `server.js` line 47:
+```javascript
+app.listen(5000, () => {
+  console.log('Server Groq jalan mantap di http://localhost:5000');
+});
+```
+
+Jangan lupa update URL di `chat.html` juga!
+
+### Live Server tidak muncul
+
+Lihat: [Live Server Setup - Troubleshooting](Live-Server-Setup#troubleshooting)
 
 ## Next Steps
 
-- Baca [API Documentation](API-Documentation) untuk detail endpoint
-- Lihat [Model Selection](Model-Selection) untuk ganti model
-- Check [Troubleshooting](Troubleshooting) kalau ada masalah
+- 📖 Baca [Live Server Setup](Live-Server-Setup) untuk tutorial lengkap
+- 📚 Lihat [API Documentation](API-Documentation) untuk detail endpoint
+- 🤖 Check [Model Selection](Model-Selection) untuk ganti model AI
+- 🔧 Kalau ada masalah: [Troubleshooting](Troubleshooting)
 
 ---
 
