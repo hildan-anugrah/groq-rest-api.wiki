@@ -5,7 +5,7 @@ Selamat datang di dokumentasi lengkap **Groq REST API**! 🚀
 ## 📚 Daftar Halaman
 
 - **[Installation Guide](Installation-Guide)** - Panduan instalasi lengkap step-by-step
-- **[Live Server Setup](Live Server Setup)** - Tutorial Live Server untuk chat.html (PENTING!)
+- **[Live Server Setup](Live-Server-Setup)** - Tutorial Live Server untuk chat.html (PENTING!)
 - **[API Documentation](API-Documentation)** - Dokumentasi endpoint dan parameter
 - **[Model Selection](Model-Selection)** - Panduan memilih dan mengganti model AI
 - **[Troubleshooting](Troubleshooting)** - Solusi masalah umum
