@@ -4,13 +4,13 @@ Selamat datang di dokumentasi lengkap **Groq REST API**! 🚀
 
 ## 📚 Daftar Halaman
 
-- **[API Documentation](API-Documentation)** - Dokumentasi endpoint dan parameter
-- **[Chat Interface Guide](Chat-Interface-Guide)** - Panduan lengkap cara menggunakan antarmuka chat (chat.html)
-- **[FAQ](FAQ)** - Pertanyaan yang sering ditanyakan
-- **[Installation Guide](Installation-Guide)** - Panduan instalasi lengkap step-by-step
-- **[Live Server Setup](Live-Server-Setup)** - Tutorial Live Server untuk chat.html (PENTING!)
-- **[Model Selection](Model-Selection)** - Panduan memilih dan mengganti model AI
-- **[Troubleshooting](Troubleshooting)** - Solusi masalah umum
+- **[Installation Guide](Installation-Guide)** - Panduan instalasi lengkap step-by-step (mulai dari nol)
+- **[Live Server Setup](Live-Server-Setup)** - Cara menjalankan chat.html pakai Laragon / Live Server (PENTING!)
+- **[Chat Interface Guide](Chat-Interface-Guide)** - Panduan lengkap cara pakai antarmuka chat (chat.html)
+- **[Model Selection](Model-Selection)** - Cara memilih dan ganti model AI (Llama, Mixtral, Gemma, dll)
+- **[API Documentation](API-Documentation)** - Dokumentasi endpoint, request/response, dan contoh curl
+- **[Troubleshooting](Troubleshooting)** - Solusi error umum (CORS, API key, koneksi, dll)
+- **[FAQ](FAQ)** - Pertanyaan yang paling sering ditanyakan pengguna
 
 ## 🎯 Quick Start
 
