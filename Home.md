@@ -5,8 +5,8 @@ Selamat datang di dokumentasi lengkap **Groq REST API**! 🚀
 ## 📚 Daftar Halaman
 
 - **[Installation Guide](Installation-Guide)** - Panduan instalasi lengkap step-by-step
+- **[Live Server Setup](Live-Server-Setup)** - Tutorial Live Server untuk chat.html (PENTING!)
 - **[API Documentation](API-Documentation)** - Dokumentasi endpoint dan parameter
-- **[Chat Interface Guide](Chat-Interface-Guide)** - Cara pakai web chat interface
 - **[Model Selection](Model-Selection)** - Panduan memilih dan mengganti model AI
 - **[Troubleshooting](Troubleshooting)** - Solusi masalah umum
 - **[FAQ](FAQ)** - Pertanyaan yang sering ditanyakan
@@ -14,21 +14,26 @@ Selamat datang di dokumentasi lengkap **Groq REST API**! 🚀
 ## 🎯 Quick Start
 
 ```bash
-# Clone repository
+# 1. Clone repository
 git clone https://github.com/hildan-anugrah/groq-rest-api.git
 cd groq-rest-api
 
-# Install dependencies
+# 2. Install dependencies
 npm install
 
-# Setup environment
-echo GROQ_API_KEY=your_api_key_here > .env
+# 3. Setup environment
+GROQ_API_KEY=your_api_key_here
 
-# Run server
+# 4. Run server
 npm run dev
 ```
 
-Buka `chat.html` di browser untuk mulai chatting dengan AI!
+## 🖥️ Pakai Web Chat Interface
+
+1. **Install Live Server** di VS Code (lihat [Live Server Setup](Live-Server-Setup))
+2. Buka `chat.html` di VS Code
+3. Klik kanan → **"Open with Live Server"**
+4. Mulai chatting! 🎉
 
 ## 🔗 Links Penting
 
@@ -44,6 +49,12 @@ Buka `chat.html` di browser untuk mulai chatting dengan AI!
 - 🎨 **Web Chat UI** - Interface siap pakai
 - 🔌 **REST API** - Mudah diintegrasikan
 - 🤖 **Multiple Models** - Llama 3.1, Gemma2, Mixtral
+
+## ⚠️ Catatan Penting
+
+> **WAJIB pakai Live Server** untuk buka `chat.html`!  
+> Kalau buka langsung (double-click) akan muncul CORS error.  
+> Tutorial lengkap: [Live Server Setup](Live-Server-Setup)
 
 ## 🤝 Kontribusi
 
