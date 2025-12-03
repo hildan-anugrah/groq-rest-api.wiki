@@ -4,12 +4,13 @@ Selamat datang di dokumentasi lengkap **Groq REST API**! 🚀
 
 ## 📚 Daftar Halaman
 
+- **[API Documentation](API-Documentation)** - Dokumentasi endpoint dan parameter
+- **[Chat Interface Guide](Chat-Interface-Guide)** - Panduan lengkap cara menggunakan antarmuka chat (chat.html)
+- **[FAQ](FAQ)** - Pertanyaan yang sering ditanyakan
 - **[Installation Guide](Installation-Guide)** - Panduan instalasi lengkap step-by-step
 - **[Live Server Setup](Live-Server-Setup)** - Tutorial Live Server untuk chat.html (PENTING!)
-- **[API Documentation](API-Documentation)** - Dokumentasi endpoint dan parameter
 - **[Model Selection](Model-Selection)** - Panduan memilih dan mengganti model AI
 - **[Troubleshooting](Troubleshooting)** - Solusi masalah umum
-- **[FAQ](FAQ)** - Pertanyaan yang sering ditanyakan
 
 ## 🎯 Quick Start
 
